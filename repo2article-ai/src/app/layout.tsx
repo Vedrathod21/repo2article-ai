@@ -1,52 +1,8 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Instrument_Serif,
-  Manrope,
-  Space_Grotesk,
-  IBM_Plex_Mono,
-} from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/Sidebar";
 import { CelestialProgress } from "@/components/CelestialProgress";
 import { DynastyFooter } from "@/components/DynastyFooter";
-
-const heading = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-heading",
-  display: "swap",
-});
-
-const display = Instrument_Serif({
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const body = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
-
-const navFont = Space_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-nav",
-  display: "swap",
-});
-
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Repo2Article AI · Cloud Dynasty",
@@ -60,10 +16,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${heading.variable} ${display.variable} ${body.variable} ${navFont.variable} ${mono.variable}`}
-    >
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body className="cd-bg antialiased">
         <CelestialProgress />
         <div className="flex min-h-screen flex-col lg:flex-row">
