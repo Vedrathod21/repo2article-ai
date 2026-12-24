@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cd-black: #030509;
+  --cd-midnight: #080F1D;
+  --cd-surface: #101827;
+  --cd-ivory: #F4F3EF;
+  --cd-muted: #929CAB;
+  --cd-silver: #D9E0E8;
+  --cd-platinum: #AAB7C8;
+  --cd-gold: #C8A96B;
+  --cd-blue: #315D91;
+  --cd-violet: #6550A0;
+  --cd-border: #252F3D;
+  --cd-radius: 14px;
+  --cd-transition: 400ms ease;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--cd-black);
+  color: var(--cd-ivory);
+  font-family: var(--font-body), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* Subtle cosmic background */
+.cd-bg {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(49, 93, 145, 0.15), transparent),
+    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(101, 80, 160, 0.08), transparent),
+    var(--cd-black);
+}
+
+.cd-glass {
+  background: rgba(16, 24, 39, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--cd-border);
+}
+
+.cd-card {
+  background: var(--cd-surface);
+  border: 1px solid var(--cd-border);
+  border-radius: var(--cd-radius);
+}
+
+.cd-btn-primary {
+  background: linear-gradient(135deg, #315D91, #6550A0);
+  color: white;
+  border-radius: 10px;
+  transition: opacity var(--cd-transition), transform var(--cd-transition);
+}
+.cd-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.cd-btn-outline {
+  border: 1px solid var(--cd-platinum);
+  color: var(--cd-silver);
+  border-radius: 10px;
+  background: transparent;
+  transition: border-color var(--cd-transition), color var(--cd-transition);
+}
+.cd-btn-outline:hover {
+  border-color: var(--cd-gold);
+  color: var(--cd-gold);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cd-midnight);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--cd-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cd-platinum);
+}

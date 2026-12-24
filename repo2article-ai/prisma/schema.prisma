@@ -1,0 +1,127 @@
+// Repo2Article AI — Production Database Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  githubConnections GithubConnection[]
+  repositories      Repository[]
+
+  @@map("users")
+}
+
+model GithubConnection {
+  id                   String   @id @default(cuid())
+  userId               String   @map("user_id")
+  provider             String   @default("github")
+  encryptedAccessToken String   @map("encrypted_access_token")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("github_connections")
+}
+
+model Repository {
+  id                 String   @id @default(cuid())
+  userId             String   @map("user_id")
+  githubRepositoryId String?  @map("github_repository_id")
+  repositoryName     String   @map("repository_name")
+  repositoryUrl      String   @map("repository_url")
+  defaultBranch      String   @default("main") @map("default_branch")
+  latestCommitSha    String?  @map("latest_commit_sha")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  analysisJobs AnalysisJob[]
+  files        RepositoryFile[]
+
+  @@map("repositories")
+}
+
+model AnalysisJob {
+  id            String    @id @default(cuid())
+  repositoryId  String    @map("repository_id")
+  status        String
+  progressStage String?   @map("progress_stage")
+  commitSha     String?   @map("commit_sha")
+  startedAt     DateTime  @default(now()) @map("started_at")
+  completedAt   DateTime? @map("completed_at")
+
+  repository    Repository           @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+  opportunities ArticleOpportunity[]
+
+  @@map("analysis_jobs")
+}
+
+model RepositoryFile {
+  id               String  @id @default(cuid())
+  repositoryId     String  @map("repository_id")
+  filePath         String  @map("file_path")
+  language         String?
+  fileHash         String? @map("file_hash")
+  analysisMetadata Json?   @map("analysis_metadata")
+
+  repository Repository @relation(fields: [repositoryId], references: [id], onDelete: Cascade)
+
+  @@map("repository_files")
+}
+
+model ArticleOpportunity {
+  id                String   @id @default(cuid())
+  analysisJobId     String   @map("analysis_job_id")
+  title             String
+  primaryKeyword    String   @map("primary_keyword")
+  secondaryKeywords String[] @map("secondary_keywords")
+  articleType       String   @map("article_type")
+  difficulty        String
+  searchIntent      String?  @map("search_intent")
+  technicalSummary  String?  @map("technical_summary")
+  evidenceStatus    String   @map("evidence_status")
+  confidence        Float    @default(0.5)
+
+  analysisJob AnalysisJob       @relation(fields: [analysisJobId], references: [id], onDelete: Cascade)
+  evidence    ArticleEvidence[]
+  seoResearch SeoResearch[]
+
+  @@map("article_opportunities")
+}
+
+model ArticleEvidence {
+  id                   String  @id @default(cuid())
+  articleOpportunityId String  @map("article_opportunity_id")
+  filePath             String  @map("file_path")
+  symbolName           String? @map("symbol_name")
+  evidenceType         String  @map("evidence_type")
+  explanation          String
+
+  articleOpportunity ArticleOpportunity @relation(fields: [articleOpportunityId], references: [id], onDelete: Cascade)
+
+  @@map("article_evidence")
+}
+
+model SeoResearch {
+  id                   String    @id @default(cuid())
+  articleOpportunityId String    @map("article_opportunity_id")
+  keyword              String
+  searchIntent         String?   @map("search_intent")
+  metricSource         String    @map("metric_source")
+  searchVolume         Int?      @map("search_volume")
+  keywordDifficulty    Float?    @map("keyword_difficulty")
+  metricVerifiedAt     DateTime? @map("metric_verified_at")
+
+  articleOpportunity ArticleOpportunity @relation(fields: [articleOpportunityId], references: [id], onDelete: Cascade)
+
+  @@map("seo_research")
+}
