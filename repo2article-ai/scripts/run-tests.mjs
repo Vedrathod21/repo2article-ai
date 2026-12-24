@@ -9,6 +9,8 @@ import { existsSync } from "fs";
 const tests = [
   "__tests__/utils.test.ts",
   "__tests__/opportunity-engine.test.ts",
+  "__tests__/studio-and-strategy.test.ts",
+  "__tests__/intelligence-and-export.test.ts",
 ];
 
 let failed = 0;

@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Instrument_Serif, Manrope, IBM_Plex_Mono } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Instrument_Serif,
+  Manrope,
+  Space_Grotesk,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/Sidebar";
+import { CelestialProgress } from "@/components/CelestialProgress";
+import { DynastyFooter } from "@/components/DynastyFooter";
 
 const heading = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   variable: "--font-heading",
   display: "swap",
 });
@@ -13,6 +22,7 @@ const heading = Cormorant_Garamond({
 const display = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
@@ -21,6 +31,13 @@ const body = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-body",
+  display: "swap",
+});
+
+const navFont = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-nav",
   display: "swap",
 });
 
@@ -34,7 +51,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "Repo2Article AI · Cloud Dynasty",
   description:
-    "Turn your GitHub repositories into technical content opportunities. Evidence-based article discovery for developers.",
+    "Beyond Boundaries. Beyond Time. Turn GitHub repositories into evidence-backed technical articles and SEO intelligence.",
 };
 
 export default function RootLayout({
@@ -43,14 +60,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${heading.variable} ${display.variable} ${body.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${heading.variable} ${display.variable} ${body.variable} ${navFont.variable} ${mono.variable}`}
+    >
       <body className="cd-bg antialiased">
-        <div className="flex min-h-screen">
+        <CelestialProgress />
+        <div className="flex min-h-screen flex-col lg:flex-row">
           <Sidebar />
-          <main className="flex-1 overflow-auto">
-            <div className="mx-auto max-w-container px-6 py-8 lg:px-10">
+          <main className="flex flex-1 flex-col overflow-x-clip">
+            <div className="mx-auto w-full max-w-container flex-1 px-6 py-8 lg:px-10 cd-reveal">
               {children}
             </div>
+            <DynastyFooter />
           </main>
         </div>
       </body>

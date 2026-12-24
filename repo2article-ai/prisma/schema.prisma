@@ -125,3 +125,88 @@ model SeoResearch {
 
   @@map("seo_research")
 }
+
+model Workspace {
+  id          String   @id @default(cuid())
+  ownerId     String   @map("owner_id")
+  name        String
+  preferences Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  drafts          ArticleDraft[]
+  strategyItems   StrategyItem[]
+  commitSnapshots CommitSnapshot[]
+
+  @@index([ownerId])
+  @@map("workspaces")
+}
+
+model ArticleDraft {
+  id            String   @id @default(cuid())
+  workspaceId   String   @map("workspace_id")
+  analysisJobId String   @map("analysis_job_id")
+  opportunityId String   @map("opportunity_id")
+  title         String
+  status        String   @default("draft")
+  controls      Json
+  sections      Json
+  seoMeta       Json     @map("seo_meta")
+  auditScore    Int      @default(0) @map("audit_score")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  revisions ArticleRevision[]
+
+  @@index([workspaceId, status])
+  @@map("article_drafts")
+}
+
+model ArticleRevision {
+  id        String   @id @default(cuid())
+  draftId   String   @map("draft_id")
+  version   Int
+  sections  Json
+  note      String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  draft ArticleDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@unique([draftId, version])
+  @@map("article_revisions")
+}
+
+model StrategyItem {
+  id            String    @id @default(cuid())
+  workspaceId   String    @map("workspace_id")
+  title         String
+  primaryKeyword String   @map("primary_keyword")
+  cluster       String?
+  priority      String    @default("medium")
+  status        String    @default("planned")
+  targetDate    DateTime? @map("target_date")
+  repositoryUrl String?   @map("repository_url")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@map("strategy_items")
+}
+
+model CommitSnapshot {
+  id            String   @id @default(cuid())
+  workspaceId   String   @map("workspace_id")
+  repositoryUrl String   @map("repository_url")
+  commitSha     String   @map("commit_sha")
+  fileCount     Int      @default(0) @map("file_count")
+  summary       Json?
+  capturedAt    DateTime @default(now()) @map("captured_at")
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, repositoryUrl])
+  @@map("commit_snapshots")
+}

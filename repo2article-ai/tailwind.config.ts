@@ -27,6 +27,7 @@ const config: Config = {
         heading: ["var(--font-heading)", "Georgia", "serif"],
         display: ["var(--font-display)", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
+        nav: ["var(--font-nav)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       borderRadius: {

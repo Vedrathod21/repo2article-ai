@@ -3,73 +3,180 @@
 @tailwind utilities;
 
 :root {
+  /* Core */
   --cd-black: #030509;
   --cd-midnight: #080F1D;
   --cd-surface: #101827;
+
+  /* Typography */
   --cd-ivory: #F4F3EF;
   --cd-muted: #929CAB;
   --cd-silver: #D9E0E8;
+
+  /* Accents */
   --cd-platinum: #AAB7C8;
   --cd-gold: #C8A96B;
   --cd-blue: #315D91;
   --cd-violet: #6550A0;
+
+  /* Borders */
   --cd-border: #252F3D;
+
+  /* Fonts */
+  --cd-heading: var(--font-heading), "Cormorant Garamond", serif;
+  --cd-display: var(--font-display), "Instrument Serif", serif;
+  --cd-body: var(--font-body), "Manrope", sans-serif;
+  --cd-nav: var(--font-nav), "Space Grotesk", sans-serif;
+  --cd-label: var(--font-mono), "IBM Plex Mono", monospace;
+
+  /* Layout */
   --cd-radius: 14px;
+  --cd-section-space: 120px;
+  --cd-container: 1440px;
+
+  /* Effects */
   --cd-transition: 400ms ease;
+  --cd-shadow: 0 20px 60px #00000055;
 }
 
 html {
   color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--cd-black);
   color: var(--cd-ivory);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--cd-body);
   min-height: 100vh;
 }
 
-/* Subtle cosmic background */
+/* Signature celestial atmospheric background */
 .cd-bg {
   background:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(49, 93, 145, 0.15), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 10%, rgba(101, 80, 160, 0.08), transparent),
-    var(--cd-black);
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(49, 93, 145, 0.16), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 92% 8%, rgba(101, 80, 160, 0.09), transparent 65%),
+    radial-gradient(ellipse 45% 35% at 10% 85%, rgba(200, 169, 107, 0.04), transparent 70%),
+    linear-gradient(180deg, var(--cd-black) 0%, var(--cd-midnight) 55%, var(--cd-black) 100%);
+  background-attachment: fixed;
 }
 
 .cd-glass {
-  background: rgba(16, 24, 39, 0.7);
-  backdrop-filter: blur(12px);
-  border: 1px solid var(--cd-border);
+  background: rgba(8, 15, 29, 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(170, 183, 200, 0.14);
 }
 
 .cd-card {
-  background: var(--cd-surface);
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0.92), rgba(8, 15, 29, 0.88));
   border: 1px solid var(--cd-border);
   border-radius: var(--cd-radius);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+  transition: border-color var(--cd-transition), transform var(--cd-transition), box-shadow var(--cd-transition);
+}
+.cd-card:hover {
+  border-color: rgba(170, 183, 200, 0.32);
 }
 
+/* Signature metallic light-sweep primary button */
 .cd-btn-primary {
-  background: linear-gradient(135deg, #315D91, #6550A0);
-  color: white;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--cd-blue), var(--cd-violet));
+  color: var(--cd-ivory);
+  border: 1px solid rgba(217, 224, 232, 0.22);
   border-radius: 10px;
-  transition: opacity var(--cd-transition), transform var(--cd-transition);
+  font-family: var(--cd-nav);
+  letter-spacing: 0.02em;
+  transition: border-color var(--cd-transition), transform var(--cd-transition), box-shadow var(--cd-transition);
+}
+.cd-btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(244, 243, 239, 0.18) 50%, transparent 80%);
+  transform: translateX(-110%);
+  transition: transform 650ms ease;
 }
 .cd-btn-primary:hover {
-  opacity: 0.9;
+  border-color: rgba(200, 169, 107, 0.55);
   transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(49, 93, 145, 0.28);
+}
+.cd-btn-primary:hover::after {
+  transform: translateX(110%);
 }
 
 .cd-btn-outline {
-  border: 1px solid var(--cd-platinum);
+  border: 1px solid rgba(170, 183, 200, 0.45);
   color: var(--cd-silver);
   border-radius: 10px;
-  background: transparent;
-  transition: border-color var(--cd-transition), color var(--cd-transition);
+  background: rgba(8, 15, 29, 0.45);
+  font-family: var(--cd-nav);
+  letter-spacing: 0.02em;
+  transition: border-color var(--cd-transition), color var(--cd-transition), background-color var(--cd-transition);
 }
 .cd-btn-outline:hover {
   border-color: var(--cd-gold);
   color: var(--cd-gold);
+  background: rgba(200, 169, 107, 0.06);
+}
+
+/* Signature contrast section: THE LIGHT REALM */
+.cd-light-realm {
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(49, 93, 145, 0.09), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 15% 85%, rgba(200, 169, 107, 0.14), transparent 65%),
+    linear-gradient(135deg, #F4F3EF 0%, #E7ECF2 100%);
+  color: #080F1D;
+  border: 1px solid rgba(170, 183, 200, 0.55);
+  border-radius: 16px;
+  box-shadow: var(--cd-shadow);
+}
+
+/* Platinum navigation underline */
+.cd-nav-link {
+  position: relative;
+  font-family: var(--cd-nav);
+}
+.cd-nav-link-active::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cd-gold), var(--cd-silver), transparent);
+}
+
+/* Cinematic reveal & subtle celestial orbital motion */
+@keyframes cdFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cdOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cd-reveal {
+  animation: cdFadeIn 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cd-emblem-orbit {
+  transform-origin: center;
+  animation: cdOrbitSlow 48s linear infinite;
 }
 
 /* Scrollbar */
@@ -86,4 +193,21 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--cd-platinum);
+}
+
+/* Accessibility: honor reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cd-reveal,
+  .cd-emblem-orbit {
+    animation: none;
+  }
+  .cd-btn-primary::after,
+  .cd-btn-primary,
+  .cd-btn-outline,
+  .cd-card {
+    transition: none;
+  }
 }

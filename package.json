@@ -10,5 +10,8 @@
     "start": "npm run start --workspace=repo2article-ai",
     "lint": "npm run lint --workspace=repo2article-ai",
     "test": "npm run test --workspace=repo2article-ai"
+  },
+  "dependencies": {
+    "docx": "^9.20.0"
   }
 }

@@ -1,109 +1,73 @@
-# Repo2Article AI
+<!--
+  README.md — Repo2Article AI (Application Workspace)
+  See ../README.md for the full master documentation and author profile.
+-->
 
-**Turn Your GitHub Repositories Into Technical Content Opportunities.**
+<div align="center">
 
-> Cloud Dynasty · Beyond Boundaries. Beyond Time.
+<img src="https://placehold.co/1200x260/080F1D/C8A96B?text=Repo2Article+AI+%C2%B7+Cloud+Dynasty" alt="Repo2Article AI — Cloud Dynasty banner" width="100%" />
 
-Repo2Article AI is an evidence-based technical content discovery platform.  
-Paste a GitHub repository URL → analyze real source code → receive article topic / target keyword / type / difficulty.
+<h1>⚡ Repo2Article AI</h1>
 
-## Product Principle
+<p>
+  <strong>Evidence-backed developer content intelligence — GitHub repositories to technical articles, SEO clusters, change diffs, and DOCX/PDF exports.</strong>
+</p>
 
-This is **not** a generic AI blog-title generator.  
-Every recommendation must originate from **real engineering work** with source-code evidence.
+<p>
+  <em>Cloud Dynasty · Beyond Boundaries. Beyond Time.</em>
+</p>
+
+</div>
+
+---
 
 ## Quick Start
 
+Run from the workspace root (`..`) or directly inside `repo2article-ai/`:
+
 ```bash
-# Install
+# Install dependencies
 npm install
 
-# Development (demo mode works offline)
-DEMO_MODE=true npm run dev
+# Start development server on http://localhost:3000
+npm run dev
 
-# Open http://localhost:3000
-# Go to Repository Analyzer → enable Demo mode → Analyze
+# Build, lint, and run all 4 unit test suites
+npm run build
+npm run lint
+npm test
 ```
 
-### Environment Variables
+## Environment Variables
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `GITHUB_TOKEN` | No | Personal access token for higher rate limits / private repos |
-| `OPENAI_API_KEY` | No | Future LLM enrichment (pattern engine works without it) |
-| `DEMO_MODE` | No | Force offline mock analysis (`true` / `false`) |
-| `DATABASE_URL` | No | PostgreSQL connection (production) |
+Copy `../.env.example` to `.env.local`. All keys are optional for offline Demo Mode:
 
-Copy `.env.example` to `.env.local`.
+| Variable | Required | Purpose |
+| :--- | :---: | :--- |
+| `DEMO_MODE` | No | Set `true` for offline sample analysis |
+| `GITHUB_TOKEN` | No | Higher GitHub API rate limits and authorized private repository access |
+| `OPENAI_API_KEY` | No | Optional prompt-fenced AI enrichment in Article Studio (falls back cleanly when unset) |
+| `SEO_API_KEY` | No | Optional external SEO provider API key |
+| `SEO_API_ENDPOINT` | No | Public HTTPS endpoint paired with `SEO_API_KEY` |
+| `SEO_PROVIDER_NAME` | No | Display label for the connected SEO provider |
+| `DATABASE_URL` | No | PostgreSQL connection string for production persistence (`prisma/schema.prisma`) |
 
-## Architecture
+## Modules (01–11)
 
-```
-src/
-  app/                  # Next.js App Router pages + API
-    api/analyze/        # POST start analysis
-    api/jobs/           # GET job status / list / dashboard stats
-    analyze/            # Analyzer UI
-    opportunities/      # 3-column results table
-    history/            # Past analyses
-    settings/
-  components/           # Sidebar, shared UI
-  lib/
-    types.ts            # Domain types
-    utils.ts
-    analysis/
-      github.ts         # GitHub API integration (no code execution)
-      opportunity-engine.ts  # Evidence-based discovery
-      orchestrator.ts   # Pipeline + in-memory job store
-```
+- **01 · Dashboard** — Live stats, editorial pipeline, breakdowns, Light Realm contrast section, and Seven Pillars rail (`/`)
+- **02 · Repository Analyzer** — Live/demo GitHub analysis with progress stages & cancellation (`/analyze`)
+- **03 · Repo Intelligence** — Multi-repo stack summary, cross-repo comparison & content gaps (`/repositories`)
+- **04 · Article Opportunities** — Traceable opportunities with CSV export (`/opportunities`)
+- **05 · Article Studio** — Drafting, section regeneration, 6-dimension audit, CMS/DOCX/HTML/Markdown exports (`/studio`)
+- **06 · SEO Intelligence** — Intent clustering & optional external SEO provider enrichment (`/seo`)
+- **07 · Content Strategy** — Editorial roadmap board (`/strategy`)
+- **08 · Repository History** — Saved snapshots, re-analyze, delete & compare (`/history`)
+- **09 · Change Intelligence** — Live GitHub commit-range compare & offline snapshot diffs (`/changes`)
+- **10 · Reports & Graph** — Interactive SVG knowledge graph, Mermaid (`.mmd`), risk scenarios, system audit, DOCX & print-ready PDF HTML exports (`/reports`)
+- **11 · Settings** — Non-secret workspace defaults & safe server-side integration status (`/settings`)
 
-### Analysis Pipeline
+## Author
 
-1. Validate GitHub URL  
-2. Fetch metadata, README, file tree  
-3. Pull critical config/source files (size-capped)  
-4. Extract technical signals (stack, auth, DB, AI, queues, tests, Docker, …)  
-5. Generate 8–15 opportunities with evidence references  
-6. Classify type + difficulty  
-7. Persist job → display in Opportunities table  
+**Rathod Ved Manishkumar** · [GitHub](https://github.com/Vedrathod21) · [LinkedIn](https://www.linkedin.com/in/ved-rathod-583b6b37a/) · [Blog](https://vedrathod2003.blogspot.com)
 
-## Branding — Cloud Dynasty
-
-- **Palette**: Infinite Black `#030509`, Midnight Navy `#080F1D`, Dynasty Gold `#C8A96B`, Cosmic Blue `#315D91`, Nebula Violet `#6550A0`
-- **Fonts**: Cormorant Garamond (headings), Instrument Serif, Manrope (body), IBM Plex Mono
-- **Tone**: Eternal · Celestial · Sovereign · Intelligent
-
-## Tests
-
-```bash
-npx tsx __tests__/utils.test.ts
-npx tsx __tests__/opportunity-engine.test.ts
-# or
-node scripts/run-tests.mjs
-```
-
-## Production Roadmap
-
-| Phase | Scope |
-|-------|--------|
-| 1 | Foundation (done) |
-| 2 | Live GitHub integration (done for public repos) |
-| 3 | Code intelligence + evidence (done) |
-| 4 | AI discovery (pattern engine; LLM-ready) |
-| 5 | Dashboard results (done) |
-| 6 | History + caching (in-memory; PG next) |
-| 7 | Verified SEO metrics integration |
-
-Future: full article generation, multi-repo strategy, publishing integrations.
-
-## Security
-
-- Repository content is untrusted input  
-- No execution of repository scripts  
-- File-size and request limits  
-- Secrets never sent to the browser  
-- SSRF protection on GitHub URL parsing  
-
-## License
-
-MIT — Cloud Dynasty
+Full documentation, architecture diagram, benchmarks, and publishing checklist live in the root [`README.md`](../README.md).
