@@ -15,7 +15,6 @@
 </p>
 
 <p>
-  <a href="https://ais-pre-lvqrk6ia5vdusofzseskgt-1034000179368.asia-east1.run.app">🌐 Live Demo</a> ·
   <a href="./Repo2Article_AI_Product_Blueprint.md">📚 Product Blueprint</a> ·
   <a href="https://github.com/Vedrathod21/repo2article-ai/discussions">💬 Discussions</a> ·
   <a href="https://github.com/Vedrathod21/repo2article-ai/issues">🐛 Report an Issue</a>
