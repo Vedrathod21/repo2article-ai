@@ -62,7 +62,6 @@
 - [📄 License](#-license)
 - [⭐ Support](#-support)
 - [👤 Author](#-author--credits)
-- [🔎 Repository SEO Checklist](#-repository-seo--discoverability-checklist)
 
 ---
 
@@ -496,29 +495,3 @@ Independent technology enthusiast exploring AI, software development, automation
 ### Acknowledgements
 
 Built with Next.js, React, TypeScript, Tailwind CSS, Prisma, and `docx`, guided by the Cloud Dynasty design architecture.
-
----
-
-<!-- ========================= SEO & PUBLISHING CHECKLIST ========================= -->
-
-## 🔎 Repository SEO & Discoverability Checklist
-
-Before publishing updates on GitHub, review these repository settings:
-
-- [x] Clear repository name (`repo2article-ai`) containing the product name
-- [ ] Concise GitHub repository description summarizing the evidence-based workflow
-- [ ] Add relevant repository topics: `github-analysis`, `technical-writing`, `developer-tools`, `nextjs`, `typescript`, `seo`, `content-intelligence`
-- [ ] Set the live demo website URL in GitHub repository settings
-- [ ] Upload a recognizable Cloud Dynasty social preview image (`1280×640`)
-- [x] Descriptive README title, accurate opening summary, and alt text on images
-- [x] Tested installation instructions, scripts, and real repository tree
-- [ ] Add root `LICENSE`, `CONTRIBUTING.md`, and `SECURITY.md` files
-
-### Suggested Search Phrases
-
-- **Primary keyword:** GitHub repository to technical article generator
-- **Secondary keywords:** evidence-based developer content intelligence, technical blog opportunity discovery
-- **Technology keywords:** Next.js, TypeScript, React, Tailwind CSS, Prisma
-- **Use-case keywords:** developer portfolio writing, commit changelog to article, open-source technical SEO
-
-> **SEO note:** Clear repository descriptions, topics, and accurate README documentation improve discoverability without guaranteeing search ranking. Avoid keyword stuffing or misleading claims.
