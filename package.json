@@ -1,0 +1,14 @@
+{
+  "name": "repo2article-ai-workspace",
+  "private": true,
+  "workspaces": [
+    "repo2article-ai"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=repo2article-ai",
+    "build": "npm run build --workspace=repo2article-ai",
+    "start": "npm run start --workspace=repo2article-ai",
+    "lint": "npm run lint --workspace=repo2article-ai",
+    "test": "npm run test --workspace=repo2article-ai"
+  }
+}

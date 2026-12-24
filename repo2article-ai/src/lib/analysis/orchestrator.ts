@@ -15,7 +15,11 @@ import type { AnalysisJob, AnalysisJobStatus, ArticleOpportunity } from "../type
 import { generateId } from "../utils";
 
 // In-memory job store for MVP (replace with PostgreSQL + Redis in production)
-const jobs = new Map<string, AnalysisJob>();
+const globalForJobs = globalThis as typeof globalThis & {
+  __repo2articleJobs?: Map<string, AnalysisJob>;
+};
+const jobs = globalForJobs.__repo2articleJobs ?? new Map<string, AnalysisJob>();
+globalForJobs.__repo2articleJobs = jobs;
 
 export function getJob(id: string): AnalysisJob | undefined {
   return jobs.get(id);
